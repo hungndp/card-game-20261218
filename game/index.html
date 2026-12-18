@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASHEN TIDE LEDGER — 72 cards · 12 foes · 18 relics · 3 modes</title>
+<meta name="description" content="A roguelike card duel: 72 cards across 4 suits, 12 foes with readable intents, 18 relics, 4 champions and 3 modes. Draft a deck, chain Resonance, beat THE AUDITOR.">
+<link rel="stylesheet" href="css/table.css">
+<link rel="stylesheet" href="css/cards.css">
+<link rel="stylesheet" href="css/screens.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">ASHEN TIDE LEDGER <span class="suits">▲ ● ◆ ✦</span></div>
+    <div id="run-status">72 cards · 12 foes · 18 relics · 3 modes</div>
+    <div id="gold-display" title="Gold">◉ 0</div>
+    <button class="top-btn" id="btn-deck" title="View your deck (D)">▤ Deck</button>
+    <button class="top-btn" id="btn-help" title="How to play (H)">? Help</button>
+    <button class="top-btn" id="btn-sound" title="Toggle sound">♪ Sound</button>
+    <button class="top-btn" id="btn-title" title="Back to title">☰ Title</button>
+  </header>
+
+  <main id="stage">
+    <section id="foe-zone" aria-label="Opponent">
+      <div id="foe-hand" title="The foe's hand"></div>
+      <div id="intent-bubble">⚔ Attack 8</div>
+      <div id="intent-advice"></div>
+      <div id="foe-portrait">♠</div>
+      <div id="foe-name">Foe</div>
+      <div class="hp-row">
+        <span class="hp-heart">♥</span>
+        <div class="hp-bar">
+          <div class="hp-fill foe" id="foe-hp-fill" style="width:100%"></div>
+          <div class="hp-text" id="foe-hp-text">40 / 40 LIFE</div>
+        </div>
+        <span class="guard-badge zero" id="foe-guard">⬡ 0</span>
+      </div>
+      <div id="foe-status"></div>
+    </section>
+
+    <aside id="log-panel">
+      <h3>COMBAT LEDGER</h3>
+      <div id="combat-log"></div>
+    </aside>
+
+    <aside id="relic-panel">
+      <h3>RELICS</h3>
+      <div id="relic-list"></div>
+    </aside>
+
+    <div id="pile-info">
+      <span class="pile-chip">Draw <b id="draw-count">0</b></span>
+      <span class="pile-chip">Discard <b id="discard-count">0</b></span>
+      <span class="pile-chip">Exhaust <b id="exhaust-count">0</b></span>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <section class="screen" id="screen-layer"></section>
+  </main>
+
+  <footer id="player-zone">
+    <div id="player-hud">
+      <div id="player-portrait">▲</div>
+      <div>
+        <div id="player-name">Champion</div>
+        <div id="player-hp-wrap">
+          <div class="hp-row">
+            <span class="hp-heart">♥</span>
+            <div class="hp-bar">
+              <div class="hp-fill" id="player-hp-fill" style="width:100%"></div>
+              <div class="hp-text" id="player-hp-text">72 / 72 LIFE</div>
+            </div>
+            <span class="guard-badge zero" id="player-guard">⬡ 0</span>
+          </div>
+        </div>
+        <div id="player-status"></div>
+      </div>
+      <div id="energy-wrap">
+        <div id="energy-orbs"></div>
+        <div id="energy-label">ENERGY</div>
+      </div>
+      <div id="turn-banner">
+        <div id="turn-count">TURN 1</div>
+        <div id="resonance-meter"></div>
+      </div>
+      <button id="end-turn-btn">END TURN ▸</button>
+    </div>
+    <div id="hand" aria-label="Your hand"></div>
+  </footer>
+</div>
+
+<canvas id="fx-canvas"></canvas>
+<div id="float-layer"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
